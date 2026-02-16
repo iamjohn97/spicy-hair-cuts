@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spicy Hair Cut | Premium Grooming Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --accent-red: #e63946;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --white: #ffffff;
+            --gray: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.2rem;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li { margin-left: 25px; }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--accent-red); }
+
+        /* Hero / Home Section */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5.5rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        .cta-btn {
+            background: var(--accent-red);
+            color: var(--white);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover { background: var(--white); color: var(--accent-red); }
+
+        /* General Section Styling */
+        section { padding: 100px 10%; }
+        h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent-red);
+            letter-spacing: 2px;
+        }
+
+        /* About Us */
+        #about { text-align: center; background: var(--card-bg); }
+        #about p { max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: var(--gray); }
+
+        /* Services Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-item {
+            background: var(--card-bg);
+            padding: 40px;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            border-bottom: 3px solid var(--accent-red);
+            transform: translateY(-5px);
+        }
+
+        .price {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            margin-top: 15px;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-container img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .gallery-container img:hover { filter: grayscale(0%); transform: scale(1.03); }
+
+        /* Booking Form */
+        #booking { background: #0a0a0a; }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 5px;
+        }
+
+        form { display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; }
+        input, select, textarea {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 3px;
+        }
+
+        button {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #c12a36; }
+
+        /* Contact & Location */
+        .contact-info {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #000;
+            padding: 40px 10%;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .social-links a {
+            color: var(--accent-red);
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            #home h1 { font-size: 3.5rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Spicy Hair Cut</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Stay Sharp. Stay Spicy.</h1>
+        <p>Premium Grooming & Master Barbers</p>
+        <a href="#booking" class="cta-btn">Book Your Chair</a>
+    </header>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>At Spicy Hair Cut, we believe a haircut is more than just a service—it's a statement. Since 2015, we've provided the community with precision fades, classic tapers, and luxury beard grooming. Our master barbers combine old-school craftsmanship with modern street style to ensure you leave looking your absolute best.</p>
+    </section>
+
+    <section id="services">
+        <h2>Services & Pricing</h2>
+        <div class="service-grid">
+            <div class="service-item">
+                <h3>The Spicy Fade</h3>
+                <p>Signature skin fade with hot towel finish.</p>
+                <span class="price">$35</span>
+            </div>
+            <div class="service-item">
+                <h3>Executive Scissor Cut</h3>
+                <p>Traditional cut for a professional look.</p>
+                <span class="price">$30</span>
+            </div>
+            <div class="service-item">
+                <h3>Beard Sculpting</h3>
+                <p>Shaping, lining, and hot oil treatment.</p>
+                <span class="price">$20</span>
+            </div>
+            <div class="service-item">
+                <h3>Full Royal Package</h3>
+                <p>Haircut, beard, and charcoal face mask.</p>
+                <span class="price">$65</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Portfolio</h2>
+        <div class="gallery-container">
+            <img src="https://images.unsplash.com/photo-1599351431247-f5091e38e1b6?w=500" alt="Sharp Fade">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500" alt="Master Barber">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500" alt="Beard Grooming">
+            <img src="https://images.unsplash.com/photo-1593702288056-7927b442d0fa?w=500" alt="Modern Cut">
+        </div>
+    </section>
+
+    <section id="booking">
+        <h2>Online Appointment</h2>
+        <div class="form-container">
+            <form>
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required>
+                
+                <label>Select Service</label>
+                <select>
+                    <option>The Spicy Fade</option>
+                    <option>Executive Scissor Cut</option>
+                    <option>Beard Sculpting</option>
+                    <option>Full Royal Package</option>
+                </select>
+
+                <label>Preferred Date & Time</label>
+                <input type="datetime-local" required>
+
+                <button type="submit">Secure Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Visit Us</h2>
+        <div class="contact-info">
+            <p><strong>Address:</strong> 123 Razor Avenue, Style City, SC 45001</p>
+            <p><strong>Phone:</strong> (555) 012-3456</p>
+            <p><strong>Hours:</strong> Mon - Sat: 9am - 8pm | Sun: Closed</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">INSTAGRAM</a> | <a href="#">FACEBOOK</a> | <a href="#">TIKTOK</a>
+        </div>
+        <br>
+        <p>&copy; 2026 Spicy Hair Cut Barbing Studio. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
