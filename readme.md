@@ -5,7 +5,7 @@ This project is  a about a barbing salon
 *
 open your vs code use html and css to create a barbing salon landing page
 
-Steps*
+g
 ![1](images/img1.png)
 
 steps to create instance
